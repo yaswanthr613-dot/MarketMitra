@@ -1,0 +1,147 @@
+.workbench .generation-settings {
+  grid-template-columns: 1.65fr 1fr;
+}
+.generation-settings select {
+  padding: 0 5px;
+}
+.workbench .tabs {
+  margin-bottom: 14px;
+}
+.variation-row,
+.variation-row > div,
+.job,
+.assistant .row strong,
+.suggestions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.variation-row,
+.job {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.variation-row > button,
+.job button,
+.suggestions button {
+  color: #a03d0c;
+  font-size: 12px;
+  font-weight: 600;
+}
+.variation-row > button svg,
+.assistant svg {
+  height: 15px;
+  width: 15px;
+}
+.variation-row > div button {
+  width: 27px;
+  height: 28px;
+  font-size: 12px;
+  background: #f5f5f3;
+  border-radius: 7px;
+}
+.variation-row > div button[aria-pressed='true'] {
+  background: #ffebdc;
+  color: #963805;
+  border: 1px solid #ef9c68;
+}
+.variation-row button:disabled {
+  opacity: 0.8;
+}
+.job {
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #fff4ea;
+  font-size: 12px;
+  color: #77371b;
+}
+.assistant,
+.assistant form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  font-size: 14px;
+}
+.assistant-copy,
+.assistant p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.assistant-copy {
+  background: #faf8f5;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 15px;
+}
+.suggestions {
+  flex-wrap: wrap;
+}
+.suggestions button {
+  padding: 7px 10px;
+  background: #fff3e9;
+  border: 1px solid #f7ddca;
+  border-radius: 9px;
+  font-weight: 500;
+}
+.suggestions button:hover {
+  background: #ffdfc7;
+}
+.assistant .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.assistant .row button {
+  width: auto;
+  font-size: 12px;
+}
+.assistant summary {
+  overflow-wrap: anywhere;
+}
+.assistant textarea {
+  min-height: 72px;
+}
+@media (min-width: 1021px) {
+  .workbench .details {
+    gap: 12px;
+  }
+  .workbench .pair:has(select):not(.generation-settings) {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .workbench .actions {
+    flex-wrap: wrap;
+  }
+  .workbench .copybody {
+    contain: size;
+    overflow: auto;
+    min-height: 180px;
+  }
+}
+@media (max-width: 375px) {
+  .variation-row > div {
+    gap: 3px;
+  }
+  .variation-row > div button {
+    width: 23px;
+  }
+}
+.job button {
+  flex-shrink: 0;
+}
+.workbench .job {
+  flex-wrap: wrap;
+}
+body:has(.workbench) .modal:has(.goal) > .row:first-child {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+  margin: -10px -4px 0;
+  padding: 10px 4px 12px;
+  border-bottom: 1px solid #ede8e5;
+}
+body:has(.workbench) dialog:has(.goal) {
+  scroll-padding-top: 68px;
+  overscroll-behavior: contain;
+}

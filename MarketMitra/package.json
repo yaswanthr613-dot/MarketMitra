@@ -1,0 +1,16 @@
+{
+  "name": "marketmitra",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "start": "python backend/app.py",
+    "dev": "node dev.mjs",
+    "test": "python -m unittest discover -s backend/tests && npm test -w frontend",
+    "test:ui": "npm run test:ui -w frontend"
+  }
+}
