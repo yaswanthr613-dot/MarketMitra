@@ -252,20 +252,27 @@ class Handler(BaseHTTPRequestHandler):
         if getattr(self, "cookie", None):
             self.send_header("Set-Cookie", self.cookie)
         self.end_headers()
-        self.wfile.write(data)
-
+if self.command != "HEAD":
+    self.wfile.write(data)
     def dispatch(self):
         try:
-            if self.headers.get("Host") not in (f"127.0.0.1:{PORT}", f"localhost:{PORT}"):
-                raise Problem(403, "Invalid host.")
+           allowed_hosts = {
+    "localhost",
+    "127.0.0.1",
+    os.getenv("RENDER_EXTERNAL_HOSTNAME", ""),
+}
+
+request_host = self.headers.get("Host", "").split(":")[0]
+
+if request_host not in allowed_hosts:
+    raise Problem(403, "Invalid host.")
             path = urlsplit(self.path).path
             if path.startswith("/api/"):
                 return self.send(200, self.api(path[5:]))
             if path in ("/", "/studio", "/sign-up", "/sign-in"):
                 path = "/index.html"
             file = (DIST / path.lstrip("/")).resolve()
-            if self.command != "GET" or DIST not in file.parents or not file.is_file():
-                raise Problem(404, "Page not found.")
+if self.command not in ("GET", "HEAD") or DIST not in file.parents or not file.is_file():                raise Problem(404, "Page not found.")
             mime = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}.get(file.suffix)
             self.send(200, file.read_bytes(), mime or mimetypes.guess_type(file.name)[0] or "application/octet-stream")
         except Problem as exc:
@@ -276,13 +283,11 @@ class Handler(BaseHTTPRequestHandler):
             traceback.print_exc()
             self.send(500, dict(error="Could not complete this request."))
 
-    do_GET = do_POST = dispatch
-
+do_GET = do_POST = do_HEAD = dispatch
 
 if __name__ == "__main__":
     (ROOT / ".local").mkdir(exist_ok=True)
-    with ThreadingHTTPServer(("127.0.0.1", PORT), Handler) as server:
-        server.db = open_db(ROOT / os.getenv("DB_PATH", ".local/marketmitra.sqlite") if os.getenv("DB_PATH") != ":memory:" else ":memory:")
+    with ThreadingHTTPServer(("0.0.0.0", PORT), Handler) as server:        server.db = open_db(ROOT / os.getenv("DB_PATH", ".local/marketmitra.sqlite") if os.getenv("DB_PATH") != ":memory:" else ":memory:")
         print(f"MarketMitra ready at http://127.0.0.1:{PORT}", flush=True)
         server.serve_forever()
 
