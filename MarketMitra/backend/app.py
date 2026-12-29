@@ -160,9 +160,9 @@ class Handler(BaseHTTPRequestHandler):
             if route.startswith("history/"):
                 return load(db, uid, route[8:])
             raise Problem(404, "Unknown request.")
-        host = self.headers.get("Host", "")
-if self.headers.get("Origin") not in (f"http://{host}", f"https://{host}"):
-    raise Problem(403, "Invalid request.")
+         host = self.headers.get("Host", "")
+         if self.headers.get("Origin") not in (f"http://{host}", f"https://{host}"):
+            raise Problem(403, "Invalid request.")
         length = self.headers.get("Content-Length", "")
         check(length.isdigit() and len(length) < 10)
         if int(length) > 1900000:
