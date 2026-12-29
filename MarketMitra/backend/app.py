@@ -160,8 +160,9 @@ class Handler(BaseHTTPRequestHandler):
             if route.startswith("history/"):
                 return load(db, uid, route[8:])
             raise Problem(404, "Unknown request.")
-        if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
-            raise Problem(403, "Invalid request.")
+        host = self.headers.get("Host", "")
+if self.headers.get("Origin") not in (f"http://{host}", f"https://{host}"):
+    raise Problem(403, "Invalid request.")
         length = self.headers.get("Content-Length", "")
         check(length.isdigit() and len(length) < 10)
         if int(length) > 1900000:
@@ -258,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
     def dispatch(self):
         try:
             allowed_hosts = {
-                "localhost",
+                "marketmitra-fa1x.onrender.com",
                 "127.0.0.1",
                 os.getenv("RENDER_EXTERNAL_HOSTNAME", ""),
             }
