@@ -160,8 +160,8 @@ class Handler(BaseHTTPRequestHandler):
             if route.startswith("history/"):
                 return load(db, uid, route[8:])
             raise Problem(404, "Unknown request.")
-         host = self.headers.get("Host", "")
-         if self.headers.get("Origin") not in (f"http://{host}", f"https://{host}"):
+        host = self.headers.get("Host", "")
+        if self.headers.get("Origin") not in (f"http://{host}", f"https://{host}"):
             raise Problem(403, "Invalid request.")
         length = self.headers.get("Content-Length", "")
         check(length.isdigit() and len(length) < 10)
@@ -204,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
         if route not in ("edit", "extend", "regenerate", "refine", "restore", "select"):
             raise Problem(404, "Unknown request.")
         e = load(db, uid, b.get("id"))
-        if route not in ("select","extend") and b.get("revision", e["revision"]) != e["revision"]:
+        if route not in ("select", "extend") and b.get("revision", e["revision"]) != e["revision"]:
             raise Problem(409, "Draft changed. Reopen it from History.")
         channel = b.get("channel")
         if route == "edit" and channel is None:
@@ -293,5 +293,3 @@ if __name__ == "__main__":
         server.db = open_db(ROOT / os.getenv("DB_PATH", ".local/marketmitra.sqlite") if os.getenv("DB_PATH") != ":memory:" else ":memory:")
         print(f"MarketMitra ready at http://127.0.0.1:{PORT}", flush=True)
         server.serve_forever()
-
-
